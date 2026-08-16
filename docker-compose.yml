@@ -1,0 +1,15 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    # Not used until Phase 4 (rate-limit counter store). Included now so the
+    # environment is ready before we need it.
+
+  backend-demo:
+    image: traefik/whoami
+    ports:
+      - "5000:80"
+    # A trivial backend that echoes request info — used to smoke-test the
+    # reverse proxy without needing a real service. Point AEGIS_BACKEND_URL
+    # at it: http://localhost:5000
